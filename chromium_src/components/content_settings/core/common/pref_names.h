@@ -14,6 +14,8 @@ namespace prefs {
 // content settings.
 inline constexpr char kManagedDefaultBraveHttpsUpgrade[] =
     "brave.profile.managed_default_content_settings.brave_https_upgrade";
+inline constexpr char kManagedDefaultBraveRemember1PStorage[] =
+    "brave.profile.managed_default_content_settings.brave_remember_1p_storage";
 
 }  // namespace prefs
 

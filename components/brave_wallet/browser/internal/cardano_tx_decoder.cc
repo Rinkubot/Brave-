@@ -18,6 +18,9 @@ namespace brave_wallet {
 
 namespace {
 
+// https://cips.cardano.org/cip/CIP-0009#updatable-protocol-parameters
+constexpr size_t kMaxCardanoTransactionSize = 16 * 1024;  // 16384
+
 rust::Vec<uint8_t> ToRust(base::span<const uint8_t> data) {
   rust::Vec<uint8_t> vec;
   vec.reserve(data.size());
@@ -181,6 +184,10 @@ CardanoTxDecoder::~CardanoTxDecoder() = default;
 // static
 std::optional<CardanoTxDecoder::DecodedTx> CardanoTxDecoder::DecodeTransaction(
     base::span<const uint8_t> cbor_bytes) {
+  if (cbor_bytes.size() > kMaxCardanoTransactionSize) {
+    return std::nullopt;
+  }
+
   auto result = cardano_rust::decode_cardano_transaction(
       base::SpanToRustSlice(cbor_bytes));
   if (!result->is_ok()) {

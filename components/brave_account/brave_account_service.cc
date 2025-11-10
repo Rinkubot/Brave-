@@ -205,35 +205,36 @@ void BraveAccountService::LogOut() {
 
 void BraveAccountService::OnRegisterInitialize(
     RegisterInitializeCallback callback,
-    int response_code,
-    base::expected<std::optional<PasswordInit::Response>,
-                   std::optional<PasswordInit::Error>> reply) {
+    PasswordInit::Response response) {
+  if (!response.body) {
+    return std::move(callback).Run(base::unexpected(mojom::RegisterError::New(
+        response.status.value_or(response.error), std::nullopt)));
+  }
+
+  CHECK(response.status);
+  const auto response_status = *response.status;
+
   auto result =
-      std::move(reply)
-          // expected<optional<Response>, [optional<Error>]> ==>
-          // expected<optional<Response>, [RegisterError  ]>
+      std::move(*response.body)
+          // expected<SuccessBody, [ErrorBody    ]> ==>
+          // expected<SuccessBody, [RegisterError]>
           .transform_error([&](auto error) {
-            return mojom::RegisterError::New(response_code,
+            return mojom::RegisterError::New(response_status,
                                              TransformError(std::move(error)));
           })
-          // expected<[optional<Response>         ], RegisterError> ==>
+          // expected<[SuccessBody                ], RegisterError> ==>
           // expected<[RegisterInitializeResultPtr], RegisterError>
           .and_then([&](auto response)
                         -> base::expected<mojom::RegisterInitializeResultPtr,
                                           mojom::RegisterErrorPtr> {
-            if (!response) {
+            if (response.verification_token.empty() ||
+                response.serialized_response.empty()) {
               return base::unexpected(
-                  mojom::RegisterError::New(response_code, std::nullopt));
-            }
-
-            if (response->verification_token.empty() ||
-                response->serialized_response.empty()) {
-              return base::unexpected(
-                  mojom::RegisterError::New(response_code, std::nullopt));
+                  mojom::RegisterError::New(response_status, std::nullopt));
             }
 
             std::string encrypted_verification_token =
-                Encrypt(response->verification_token);
+                Encrypt(response.verification_token);
             if (encrypted_verification_token.empty()) {
               return base::unexpected(mojom::RegisterError::New(
                   std::nullopt, mojom::RegisterErrorCode::
@@ -242,7 +243,7 @@ void BraveAccountService::OnRegisterInitialize(
 
             return mojom::RegisterInitializeResult::New(
                 std::move(encrypted_verification_token),
-                std::move(response->serialized_response));
+                std::move(response.serialized_response));
           });
 
   std::move(callback).Run(std::move(result));
@@ -251,18 +252,24 @@ void BraveAccountService::OnRegisterInitialize(
 void BraveAccountService::OnRegisterFinalize(
     RegisterFinalizeCallback callback,
     const std::string& encrypted_verification_token,
-    int response_code,
-    base::expected<std::optional<PasswordFinalize::Response>,
-                   std::optional<PasswordFinalize::Error>> reply) {
+    PasswordFinalize::Response response) {
+  if (!response.body) {
+    return std::move(callback).Run(base::unexpected(mojom::RegisterError::New(
+        response.status.value_or(response.error), std::nullopt)));
+  }
+
+  CHECK(response.status);
+  const auto response_status = *response.status;
+
   auto result =
-      std::move(reply)
-          // expected<optional<Response>, [optional<Error>]> ==>
-          // expected<optional<Response>, [RegisterError  ]>
+      std::move(*response.body)
+          // expected<SuccessBody, [ErrorBody    ]> ==>
+          // expected<SuccessBody, [RegisterError]>
           .transform_error([&](auto error) {
-            return mojom::RegisterError::New(response_code,
+            return mojom::RegisterError::New(response_status,
                                              TransformError(std::move(error)));
           })
-          // expected<[optional<Response>       ], RegisterError> ==>
+          // expected<[SuccessBody              ], RegisterError> ==>
           // expected<[RegisterFinalizeResultPtr], RegisterError>
           .and_then([&](auto response)
                         -> base::expected<mojom::RegisterFinalizeResultPtr,
@@ -277,13 +284,13 @@ void BraveAccountService::OnRegisterFinalize(
 }
 
 std::optional<mojom::RegisterErrorCode> BraveAccountService::TransformError(
-    std::optional<Error> error) {
-  if (!error || !error->code.is_int()) {
+    Error error) {
+  if (!error.code.is_int()) {
     return std::nullopt;
   }
 
   const auto error_code =
-      static_cast<mojom::RegisterErrorCode>(error->code.GetInt());
+      static_cast<mojom::RegisterErrorCode>(error.code.GetInt());
   return mojom::IsKnownEnumValue(error_code) ? std::optional(error_code)
                                              : std::nullopt;
 }
@@ -338,21 +345,19 @@ void BraveAccountService::VerifyResult(
                        std::move(current_verify_result_request));
 }
 
-void BraveAccountService::OnVerifyResult(
-    int response_code,
-    base::expected<std::optional<VerifyResult::Response>,
-                   std::optional<VerifyResult::Error>> reply) {
-  const auto authentication_token = [&] {
-    auto response = std::move(reply).value_or(std::nullopt);
-
-    if (auto* auth_token =
-            response ? response->auth_token.GetIfString() : nullptr;
-        !auth_token || auth_token->empty()) {
-      return std::string();
-    }
-
-    return std::move(response->auth_token).TakeString();
-  }();
+void BraveAccountService::OnVerifyResult(VerifyResult::Response response) {
+  const auto authentication_token =
+      response.body
+          ? std::move(*response.body)
+                .transform([](auto body) {
+                  if (auto* auth_token = body.auth_token.GetIfString();
+                      !auth_token || auth_token->empty()) {
+                    return std::string();
+                  }
+                  return std::move(body.auth_token).TakeString();
+                })
+                .value_or("")
+          : "";
 
   if (!authentication_token.empty()) {
     // We stop polling regardless of encryption success,
@@ -371,8 +376,9 @@ void BraveAccountService::OnVerifyResult(
     return;
   }
 
-  if (response_code == net::HTTP_BAD_REQUEST ||
-      response_code == net::HTTP_UNAUTHORIZED) {
+  if (const auto response_status = response.status.value_or(-1);
+      response_status == net::HTTP_BAD_REQUEST ||
+      response_status == net::HTTP_UNAUTHORIZED) {
     // Polling cannot recover from these errors, so we stop further attempts.
     return pref_service_->ClearPref(prefs::kVerificationToken);
   }

@@ -297,13 +297,23 @@ public abstract class BraveMainPreferencesBase extends BravePreferenceFragment
 
         int braveAccountSectionOrder = firstSectionOrder;
         if (ChromeFeatureList.isEnabled(BraveFeatureList.BRAVE_ACCOUNT)) {
-            setPreferenceOrder(BraveAccountSectionController.PREF_BRAVE_ACCOUNT_SECTION, ++braveAccountSectionOrder);
-            setPreferenceOrder(BraveAccountSectionController.PREF_USER_INFO, ++braveAccountSectionOrder);
-            setPreferenceOrder(BraveAccountSectionController.PREF_SIGN_OUT, ++braveAccountSectionOrder);
-            setPreferenceOrder(BraveAccountSectionController.PREF_ALMOST_THERE, ++braveAccountSectionOrder);
-            setPreferenceOrder(BraveAccountSectionController.PREF_RESEND_CONFIRMATION_EMAIL, ++braveAccountSectionOrder);
-            setPreferenceOrder(BraveAccountSectionController.PREF_CANCEL_REGISTRATION, ++braveAccountSectionOrder);
-            setPreferenceOrder(BraveAccountSectionController.PREF_GET_STARTED, ++braveAccountSectionOrder);
+            setPreferenceOrder(
+                    BraveAccountSectionController.PREF_BRAVE_ACCOUNT_SECTION,
+                    ++braveAccountSectionOrder);
+            setPreferenceOrder(
+                    BraveAccountSectionController.PREF_USER_INFO, ++braveAccountSectionOrder);
+            setPreferenceOrder(
+                    BraveAccountSectionController.PREF_SIGN_OUT, ++braveAccountSectionOrder);
+            setPreferenceOrder(
+                    BraveAccountSectionController.PREF_ALMOST_THERE, ++braveAccountSectionOrder);
+            setPreferenceOrder(
+                    BraveAccountSectionController.PREF_RESEND_CONFIRMATION_EMAIL,
+                    ++braveAccountSectionOrder);
+            setPreferenceOrder(
+                    BraveAccountSectionController.PREF_CANCEL_REGISTRATION,
+                    ++braveAccountSectionOrder);
+            setPreferenceOrder(
+                    BraveAccountSectionController.PREF_GET_STARTED, ++braveAccountSectionOrder);
         } else {
             removePreferenceIfPresent(BraveAccountSectionController.PREF_BRAVE_ACCOUNT_SECTION);
             removePreferenceIfPresent(BraveAccountSectionController.PREF_USER_INFO);

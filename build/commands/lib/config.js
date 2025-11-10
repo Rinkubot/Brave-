@@ -432,7 +432,6 @@ Config.prototype.buildArgs = function () {
     use_siso: this.useSiso,
     use_libfuzzer: this.use_libfuzzer,
     enable_update_notifications: this.isOfficialBuild(),
-    v8_enable_drumbrake: false,
   }
 
   if (this.targetOS !== 'ios') {

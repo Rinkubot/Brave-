@@ -9,8 +9,6 @@ import android.view.View;
 import android.view.View.OnClickListener;
 import android.view.View.OnLongClickListener;
 
-import androidx.annotation.Nullable;
-
 import com.google.android.material.button.MaterialButton;
 
 import org.chromium.base.Callback;
@@ -19,6 +17,7 @@ import org.chromium.base.Log;
 import org.chromium.base.supplier.ObservableSupplier;
 import org.chromium.base.supplier.OneShotCallback;
 import org.chromium.build.annotations.NullMarked;
+import org.chromium.build.annotations.Nullable;
 import org.chromium.chrome.R;
 import org.chromium.chrome.browser.ActivityTabProvider;
 import org.chromium.chrome.browser.app.BraveActivity;
@@ -39,7 +38,6 @@ import org.chromium.chrome.browser.util.BraveTouchUtils;
 import org.chromium.components.browser_ui.styles.ChromeColors;
 import org.chromium.ui.modelutil.PropertyModelChangeProcessor;
 
-import java.util.Objects;
 import java.util.function.Supplier;
 
 /**
@@ -180,15 +178,13 @@ public class BrowsingModeBottomToolbarCoordinator {
             ThemeColorProvider themeColorProvider,
             IncognitoStateProvider incognitoStateProvider) {
         if (mMenuButton != null) {
-            Supplier<MenuButtonState> menuButtonStateSupplier =
+            Supplier<@Nullable MenuButtonState> menuButtonStateSupplier =
                     () -> {
-                        var profile =
-                                Objects.requireNonNull(
-                                        tabModelSelector.getModel(false).getProfile(),
-                                        "Profile should not be null");
-                        return Objects.requireNonNull(
-                                UpdateMenuItemHelper.getInstance(profile).getUiState().buttonState,
-                                "MenuButtonState should not be null");
+                        var profile = tabModelSelector.getModel(false).getProfile();
+                        if (profile == null) {
+                            return null;
+                        }
+                        return UpdateMenuItemHelper.getInstance(profile).getUiState().buttonState;
                     };
             BraveMenuButtonCoordinator.setupPropertyModel(mMenuButton, menuButtonStateSupplier);
             if (!BottomToolbarVariationManager.isMenuButtonOnBottomControls()) {

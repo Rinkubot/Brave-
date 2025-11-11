@@ -1313,8 +1313,8 @@ Object.defineProperty(Config.prototype, 'outputDir', {
 Object.defineProperty(Config.prototype, 'useSiso', {
   get: function () {
     // This is a temporary fix for
-    // "Can't enable reclient with siso. please remove use_reclient=true from args.gn."
-    // error at cr144
+    // "Can't enable reclient with siso. please remove use_reclient=true from
+    // args.gn." error at cr144
     // Do not merge into master.
     return false
 

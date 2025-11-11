@@ -61,6 +61,8 @@ std::optional<PickOrchardInputsResult> PickZCashOrchardInputs(
     uint64_t amount);
 #endif  // BUILDFLAG(ENABLE_ORCHARD)
 
+bool ValidateTransaction(const ZCashTransaction& zcash_transaction);
+
 }  // namespace brave_wallet
 
 #endif  // BRAVE_COMPONENTS_BRAVE_WALLET_BROWSER_ZCASH_ZCASH_TRANSACTION_UTILS_H_

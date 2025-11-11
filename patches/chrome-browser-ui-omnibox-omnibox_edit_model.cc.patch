@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/ui/omnibox/omnibox_edit_model.cc b/chrome/browser/ui/omnibox/omnibox_edit_model.cc
-index eb59668dbeaf068058d3db355adae82946a94bc3..1ee14c809adb184f852cc8b9bd681199d3eb29ba 100644
+index add90dc4b29cbf88a665e701f9e9371ad61138fa..c3f330aa2b220124e44130a3b158853ea08892dd 100644
 --- a/chrome/browser/ui/omnibox/omnibox_edit_model.cc
 +++ b/chrome/browser/ui/omnibox/omnibox_edit_model.cc
-@@ -641,6 +641,7 @@ void OmniboxEditModel::StartAutocomplete(bool has_selected_text,
+@@ -654,6 +654,7 @@ void OmniboxEditModel::StartAutocomplete(bool has_selected_text,
      input_.set_lens_overlay_suggest_inputs(*suggest_inputs);
    }
  

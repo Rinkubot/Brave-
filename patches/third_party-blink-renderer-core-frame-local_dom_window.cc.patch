@@ -1,5 +1,5 @@
 diff --git a/third_party/blink/renderer/core/frame/local_dom_window.cc b/third_party/blink/renderer/core/frame/local_dom_window.cc
-index 04c6dad1650273f15d60f8ad6bf51ca771f77923..e3faae28622cbdb65a5e6f17a4bffa0cd2a8cdc7 100644
+index 270f3f5e94bf2d07d44105488e2f8b02f951ae7b..6efa5e33b5215798a26b8ac517b1295b1a96cd7d 100644
 --- a/third_party/blink/renderer/core/frame/local_dom_window.cc
 +++ b/third_party/blink/renderer/core/frame/local_dom_window.cc
 @@ -502,6 +502,7 @@ bool LocalDOMWindow::CanExecuteScripts(

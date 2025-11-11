@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/ui/actions/chrome_action_id.h b/chrome/browser/ui/actions/chrome_action_id.h
-index f99dfc8c8aa09cbe65cab41d0d6670067480cf3f..c4809aa21248483af2b6ca171933f72025f17178 100644
+index 635e079c225ec660744f187231ad1a8607fe6f87..90c5d5efa917e22b7bcb57162d7f7c8fa57f34fc 100644
 --- a/chrome/browser/ui/actions/chrome_action_id.h
 +++ b/chrome/browser/ui/actions/chrome_action_id.h
-@@ -538,6 +538,7 @@
+@@ -545,6 +545,7 @@
    /* Side Panel items */ \
    E(kActionSidePanelShowAboutThisSite) \
    E(kActionSidePanelShowAssistant) \

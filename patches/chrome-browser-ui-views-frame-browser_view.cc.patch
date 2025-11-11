@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/ui/views/frame/browser_view.cc b/chrome/browser/ui/views/frame/browser_view.cc
-index 7d08328e323f0ba487d1ef7d9e5d570e6fc663fa..5715dab7d386b951bcf5f9ee76c27929e5bdb906 100644
+index ab5e3e472fdca507c9a41e0fabacdb4e6ef1f431..1bf323bdc76b7634c30891b02d57ea1b5efb8923 100644
 --- a/chrome/browser/ui/views/frame/browser_view.cc
 +++ b/chrome/browser/ui/views/frame/browser_view.cc
-@@ -603,6 +603,7 @@ bool ConvertedHitTest(views::View* src, views::View* dst, gfx::Point* point) {
+@@ -604,6 +604,7 @@ bool ConvertedHitTest(views::View* src, views::View* dst, gfx::Point* point) {
    DCHECK(src);
    DCHECK(dst);
    DCHECK(point);
@@ -10,7 +10,7 @@ index 7d08328e323f0ba487d1ef7d9e5d570e6fc663fa..5715dab7d386b951bcf5f9ee76c27929
    views::View::ConvertPointToTarget(src, dst, point);
    return dst->HitTestPoint(*point);
  }
-@@ -716,6 +717,7 @@ class BrowserView::ExclusiveAccessContextImpl
+@@ -717,6 +718,7 @@ class BrowserView::ExclusiveAccessContextImpl
    void UpdateExclusiveAccessBubble(
        const ExclusiveAccessBubbleParams& params,
        ExclusiveAccessBubbleHideCallback first_hide_callback) override {

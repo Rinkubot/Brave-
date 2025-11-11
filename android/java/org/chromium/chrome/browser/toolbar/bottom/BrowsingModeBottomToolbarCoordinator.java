@@ -9,6 +9,8 @@ import android.view.View;
 import android.view.View.OnClickListener;
 import android.view.View.OnLongClickListener;
 
+import androidx.annotation.Nullable;
+
 import com.google.android.material.button.MaterialButton;
 
 import org.chromium.base.Callback;
@@ -16,6 +18,7 @@ import org.chromium.base.ContextUtils;
 import org.chromium.base.Log;
 import org.chromium.base.supplier.ObservableSupplier;
 import org.chromium.base.supplier.OneShotCallback;
+import org.chromium.build.annotations.NullMarked;
 import org.chromium.chrome.R;
 import org.chromium.chrome.browser.ActivityTabProvider;
 import org.chromium.chrome.browser.app.BraveActivity;
@@ -36,6 +39,7 @@ import org.chromium.chrome.browser.util.BraveTouchUtils;
 import org.chromium.components.browser_ui.styles.ChromeColors;
 import org.chromium.ui.modelutil.PropertyModelChangeProcessor;
 
+import java.util.Objects;
 import java.util.function.Supplier;
 
 /**
@@ -43,6 +47,7 @@ import java.util.function.Supplier;
  * Android view that handles user actions and a composited texture that draws when the controls are
  * being scrolled off-screen. The Android version does not draw unless the controls offset is 0.
  */
+@NullMarked
 public class BrowsingModeBottomToolbarCoordinator {
     private static final String TAG = "BrowsingMode";
 
@@ -71,17 +76,17 @@ public class BrowsingModeBottomToolbarCoordinator {
     private final BrowsingModeBottomToolbarModel mModel;
 
     /** The callback to be exectured when the share button on click listener is available. */
-    private Callback<OnClickListener> mShareButtonListenerSupplierCallback;
+    @Nullable private Callback<OnClickListener> mShareButtonListenerSupplierCallback;
 
     /** The supplier for the share button on click listener. */
-    private ObservableSupplier<OnClickListener> mShareButtonListenerSupplier;
+    @Nullable private ObservableSupplier<OnClickListener> mShareButtonListenerSupplier;
 
     /** The activity tab provider that used for making the IPH. */
     private final ActivityTabProvider mTabProvider;
 
     private final BookmarksButton mBookmarkButton;
     private final MenuButton mMenuButton;
-    private ThemeColorProvider mThemeColorProvider;
+    @Nullable private ThemeColorProvider mThemeColorProvider;
 
     BrowsingModeBottomToolbarCoordinator(
             View root,
@@ -176,11 +181,15 @@ public class BrowsingModeBottomToolbarCoordinator {
             IncognitoStateProvider incognitoStateProvider) {
         if (mMenuButton != null) {
             Supplier<MenuButtonState> menuButtonStateSupplier =
-                    () ->
-                            UpdateMenuItemHelper.getInstance(
-                                            tabModelSelector.getModel(false).getProfile())
-                                    .getUiState()
-                                    .buttonState;
+                    () -> {
+                        var profile =
+                                Objects.requireNonNull(
+                                        tabModelSelector.getModel(false).getProfile(),
+                                        "Profile should not be null");
+                        return Objects.requireNonNull(
+                                UpdateMenuItemHelper.getInstance(profile).getUiState().buttonState,
+                                "MenuButtonState should not be null");
+                    };
             BraveMenuButtonCoordinator.setupPropertyModel(mMenuButton, menuButtonStateSupplier);
             if (!BottomToolbarVariationManager.isMenuButtonOnBottomControls()) {
                 mMenuButton.setVisibility(View.GONE);
@@ -291,7 +300,7 @@ public class BrowsingModeBottomToolbarCoordinator {
 
     /** Clean up any state when the browsing mode bottom toolbar is destroyed. */
     public void destroy() {
-        if (mShareButtonListenerSupplier != null) {
+        if (mShareButtonListenerSupplier != null && mShareButtonListenerSupplierCallback != null) {
             mShareButtonListenerSupplier.removeObserver(mShareButtonListenerSupplierCallback);
         }
         mMediator.destroy();

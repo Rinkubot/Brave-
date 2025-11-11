@@ -7,8 +7,10 @@ package org.chromium.chrome.browser.toolbar.bottom;
 
 import android.content.Context;
 
+import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 
+import org.chromium.build.annotations.NullMarked;
 import org.chromium.chrome.R;
 import org.chromium.chrome.browser.layouts.LayoutStateProvider;
 import org.chromium.chrome.browser.layouts.LayoutStateProvider.LayoutStateObserver;
@@ -22,6 +24,7 @@ import org.chromium.chrome.browser.theme.ThemeColorProvider.ThemeColorObserver;
  * coordinators, running most of the business logic associated with the browsing mode bottom
  * toolbar, and updating the model accordingly.
  */
+@NullMarked
 class BrowsingModeBottomToolbarMediator implements ThemeColorObserver, LayoutStateObserver {
     /** The dismissable parameter name of the IPH. */
     static final String DUET_IPH_TAP_TO_DISMISS_PARAM_NAME = "duet_iph_tap_to_dismiss_enabled";
@@ -30,13 +33,13 @@ class BrowsingModeBottomToolbarMediator implements ThemeColorObserver, LayoutSta
     private final BrowsingModeBottomToolbarModel mModel;
 
     /** A provider that notifies components when the theme color changes. */
-    private ThemeColorProvider mThemeColorProvider;
+    @Nullable private ThemeColorProvider mThemeColorProvider;
 
     /** Provider for incognito state. */
-    private IncognitoStateProvider mIncognitoStateProvider;
+    @Nullable private IncognitoStateProvider mIncognitoStateProvider;
 
     /** Provider for layout state. */
-    private LayoutStateProvider mLayoutStateProvider;
+    @Nullable private LayoutStateProvider mLayoutStateProvider;
 
     /** The application context. */
     private final Context mContext;

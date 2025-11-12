@@ -79,10 +79,6 @@ class BraveSettingsUI : public settings::SettingsUI {
       mojo::PendingReceiver<brave_origin::mojom::BraveOriginSettingsHandler>
           pending_receiver) override;
 
-  void BindInterface(
-      mojo::PendingReceiver<color_change_listener::mojom::PageHandler>
-          pending_receiver) override;
-
  private:
   std::unique_ptr<brave_account::BraveAccountSettingsHandler>
       brave_account_settings_handler_;

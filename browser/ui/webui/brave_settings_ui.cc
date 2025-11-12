@@ -333,10 +333,3 @@ void BraveSettingsUI::BindInterface(
     mojo::MakeSelfOwnedReceiver(std::move(handler), std::move(receiver));
   }
 }
-
-void BraveSettingsUI::BindInterface(
-    mojo::PendingReceiver<color_change_listener::mojom::PageHandler>
-        pending_receiver) {
-  ui::BraveColorChangeHandler::BindInterface(web_ui()->GetWebContents(),
-                                             std::move(pending_receiver));
-}

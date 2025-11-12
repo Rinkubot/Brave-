@@ -32,8 +32,7 @@
   .Add<brave_account::mojom::BraveAccountSettingsHandler>() \
   .Add<brave_origin::mojom::BraveOriginSettingsHandler>()   \
   .Add<ai_chat::mojom::AIChatSettingsHelper>()              \
-  .Add<ai_chat::mojom::CustomizationSettingsHandler>()      \
-  .Add<color_change_listener::mojom::PageHandler>()
+  .Add<ai_chat::mojom::CustomizationSettingsHandler>()
 #else
 #define DESKTOP_HANDLERS
 #endif

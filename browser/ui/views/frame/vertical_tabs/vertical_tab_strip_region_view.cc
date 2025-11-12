@@ -878,8 +878,8 @@ void BraveVerticalTabStripRegionView::UpdateLayout(bool in_destruction) {
   if (tabs::utils::ShouldShowVerticalTabs(browser_) && !in_destruction) {
     if (!Contains(original_region_view_)) {
       original_parent_of_region_view_ = original_region_view_->parent();
-      tab_strip_region_view_original_index_ = original_parent_of_region_view_
-          ->GetIndexOf(original_region_view_);
+      tab_strip_region_view_original_index_ =
+          original_parent_of_region_view_->GetIndexOf(original_region_view_);
       original_parent_of_region_view_->RemoveChildView(original_region_view_);
       contents_view_->AddChildView(original_region_view_.get());
     }

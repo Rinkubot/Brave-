@@ -1,8 +1,8 @@
 diff --git a/content/browser/web_contents/web_contents_impl.cc b/content/browser/web_contents/web_contents_impl.cc
-index 4c901b77695754454f56862b6ff5d0f899c93cf7..34141dce250083b2143f8523370f1e6c6ce41bf9 100644
+index 78773db5e8bbe3c24922350f23c76bcdf3467b38..de528cd09b8bba1b2de92634fca4beeff2fd25c1 100644
 --- a/content/browser/web_contents/web_contents_impl.cc
 +++ b/content/browser/web_contents/web_contents_impl.cc
-@@ -5445,7 +5445,7 @@ FrameTree* WebContentsImpl::CreateNewWindow(
+@@ -5460,7 +5460,7 @@ FrameTree* WebContentsImpl::CreateNewWindow(
  
    // Save the window for later if we're not suppressing the opener (since it
    // will be shown immediately).

@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/ui/browser_navigator.cc b/chrome/browser/ui/browser_navigator.cc
-index 762564bcd2e62b389317c540ce2018f43591f4f9..db16ff0191796a0fcb20498d6161dd1128645de1 100644
+index 5c45a79251ba5ebfcde734b2c08a3ab22b0e5192..167e1aa94613d6d93a576519a4217353a47d4a0f 100644
 --- a/chrome/browser/ui/browser_navigator.cc
 +++ b/chrome/browser/ui/browser_navigator.cc
-@@ -561,6 +561,7 @@ base::WeakPtr<content::NavigationHandle> Navigate(NavigateParams* params) {
+@@ -564,6 +564,7 @@ base::WeakPtr<content::NavigationHandle> Navigate(NavigateParams* params) {
        return nullptr;
      }
    }

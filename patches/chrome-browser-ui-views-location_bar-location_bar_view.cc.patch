@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/ui/views/location_bar/location_bar_view.cc b/chrome/browser/ui/views/location_bar/location_bar_view.cc
-index f269c6fd546a86e1845a35cb8cbdcfce2ec97707..959b4485ff43da7771a4ce6d52d3f2e5f5855873 100644
+index 0b8101e638a01a96f19d4f7039440f5e4914ca2c..d21de7840dde204dc2db65f6cfc5e8e6270d1e79 100644
 --- a/chrome/browser/ui/views/location_bar/location_bar_view.cc
 +++ b/chrome/browser/ui/views/location_bar/location_bar_view.cc
-@@ -791,6 +791,7 @@ void LocationBarView::Layout(PassKey) {
+@@ -832,6 +832,7 @@ void LocationBarView::Layout(PassKey) {
                                    .indent_input_when_popup_closed) &&
                               !location_icon_view_->ShouldShowLabel() &&
                               !ShouldShowKeywordBubble();
@@ -10,7 +10,7 @@ index f269c6fd546a86e1845a35cb8cbdcfce2ec97707..959b4485ff43da7771a4ce6d52d3f2e5
    if (should_indent) {
      icon_left += 7 /*icon_indent*/;
      icon_left += omnibox_feature_configs::AdjustOmniboxIndent()
-@@ -877,6 +878,7 @@ void LocationBarView::Layout(PassKey) {
+@@ -919,6 +920,7 @@ void LocationBarView::Layout(PassKey) {
        }
        selected_keyword_view_->SetCustomImage(image);
      }
@@ -18,7 +18,7 @@ index f269c6fd546a86e1845a35cb8cbdcfce2ec97707..959b4485ff43da7771a4ce6d52d3f2e5
    } else if (location_icon_view_->GetShowText() &&
               !ShouldChipOverrideLocationIcon()) {
      location_icon_view_->SetVisible(true);
-@@ -929,6 +931,7 @@ void LocationBarView::Layout(PassKey) {
+@@ -971,6 +973,7 @@ void LocationBarView::Layout(PassKey) {
    // location bar.
    const int kTrailingEdgePaddingForAim =
        IsPageActionMigrated(PageActionIconType::kAiMode) ? -3 : 5;
@@ -26,7 +26,7 @@ index f269c6fd546a86e1845a35cb8cbdcfce2ec97707..959b4485ff43da7771a4ce6d52d3f2e5
    add_trailing_decoration(page_action_icon_container_,
                            /*intra_item_padding=*/0,
                            /*edge_padding=*/
-@@ -952,6 +955,7 @@ void LocationBarView::Layout(PassKey) {
+@@ -994,6 +997,7 @@ void LocationBarView::Layout(PassKey) {
  
    add_trailing_decoration(clear_all_button_, /*intra_item_padding=*/0,
                            /*edge_padding=*/trailing_decorations_edge_padding);

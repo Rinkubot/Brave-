@@ -12,6 +12,7 @@ source_set("unit_tests") {
     "//brave/app:command_ids",
     "//brave/components/ai_chat/core/common",
     "//chrome/browser",
+    "//chrome/browser/custom_handlers",
     "//chrome/browser/search_engines",
     "//chrome/test:test_support",
     "//components/custom_handlers",

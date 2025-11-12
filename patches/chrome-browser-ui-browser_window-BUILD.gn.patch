@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/ui/browser_window/BUILD.gn b/chrome/browser/ui/browser_window/BUILD.gn
-index a74f60a38066f5ec7def095168c355de748f49ac..66311a71076c0d8008d9918fbd35d20901237757 100644
+index cd0541cd9ca8819158173c299b095583aa3e01a5..fe229e26d7a5d927e1263217238ddfb5dfa3fa64 100644
 --- a/chrome/browser/ui/browser_window/BUILD.gn
 +++ b/chrome/browser/ui/browser_window/BUILD.gn
-@@ -31,6 +31,7 @@ source_set("browser_window") {
+@@ -33,6 +33,7 @@ source_set("browser_window") {
        "//ui/base:types",
      ]
    }

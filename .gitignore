@@ -54,8 +54,8 @@ npm-debug.log
 .env*
 engflow.crt
 *.key
-!tools/crates/vendor/**/*.key
-!ui/webui/resources/wasm/vendor/**/*.key
+!tools/crates/vendor/**
+!ui/webui/resources/wasm/vendor/**/*
 privkey.pem
 *~
 CMakeLists.txt

@@ -1132,6 +1132,7 @@ public class BytecodeTest {
                         GURL.class,
                         long.class,
                         boolean.class,
+                        boolean.class,
                         boolean.class));
 
         // Check for method type declaration changes here

@@ -14,14 +14,18 @@
 #define BRAVE_MANAGED_PREFS \
   kManagedBraveShieldsDisabledForUrls, kManagedBraveShieldsEnabledForUrls,
 
-#define BRAVE_MANAGED_DEFAULT                    \
-  {ContentSettingsType::BRAVE_FINGERPRINTING_V2, \
-   kManagedDefaultBraveFingerprintingV2},        \
-      {ContentSettingsType::BRAVE_HTTPS_UPGRADE, \
-       prefs::kManagedDefaultBraveHttpsUpgrade},
+#define BRAVE_MANAGED_DEFAULT                          \
+  {ContentSettingsType::BRAVE_FINGERPRINTING_V2,       \
+   kManagedDefaultBraveFingerprintingV2},              \
+      {ContentSettingsType::BRAVE_HTTPS_UPGRADE,       \
+       prefs::kManagedDefaultBraveHttpsUpgrade},       \
+      {ContentSettingsType::BRAVE_REMEMBER_1P_STORAGE, \
+       prefs::kManagedDefaultBraveRemember1PStorage},
 
-#define BRAVE_MANAGED_DEFAULT_PREFS \
-  kManagedDefaultBraveFingerprintingV2, prefs::kManagedDefaultBraveHttpsUpgrade,
+#define BRAVE_MANAGED_DEFAULT_PREFS            \
+  kManagedDefaultBraveFingerprintingV2,        \
+      prefs::kManagedDefaultBraveHttpsUpgrade, \
+      prefs::kManagedDefaultBraveRemember1PStorage,
 
 #include <components/content_settings/core/browser/content_settings_policy_provider.cc>
 #undef BRAVE_MANAGED_DEFAULT_PREFS

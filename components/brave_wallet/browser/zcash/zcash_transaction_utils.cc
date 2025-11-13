@@ -171,4 +171,33 @@ std::optional<PickOrchardInputsResult> PickZCashOrchardInputs(
 }
 #endif  // BUILDFLAG(ENABLE_ORCHARD)
 
+bool ValidateTransaction(const ZCashTransaction& zcash_transaction) {
+  base::CheckedNumeric<uint64_t> inputs_sum = 0;
+  base::CheckedNumeric<uint64_t> outputs_sum = 0;
+
+  for (const auto& input : zcash_transaction.transparent_part().inputs) {
+    inputs_sum += input.utxo_value;
+  }
+  for (const auto& input : zcash_transaction.orchard_part().inputs) {
+    inputs_sum += input.note.amount;
+  }
+
+  for (const auto& output : zcash_transaction.transparent_part().outputs) {
+    outputs_sum += output.amount;
+  }
+  for (const auto& output : zcash_transaction.orchard_part().outputs) {
+    outputs_sum += output.value;
+  }
+
+  outputs_sum += zcash_transaction.fee();
+
+  if (!outputs_sum.IsValid() || !inputs_sum.IsValid()) {
+    return false;
+  }
+
+  CHECK(inputs_sum.ValueOrDie() == zcash_transaction.TotalInputsAmount());
+
+  return outputs_sum.ValueOrDie() == inputs_sum.ValueOrDie();
+}
+
 }  // namespace brave_wallet

@@ -6,6 +6,7 @@
 #include "chrome/browser/policy/configuration_policy_handler_list_factory.h"
 
 #include "brave/browser/policy/brave_simple_policy_map.h"
+#include "brave/browser/policy/handlers/brave_ad_block_policy_handler.h"
 #include "brave/browser/policy/handlers/brave_https_upgrade_policy_handler.h"
 #include "components/policy/core/browser/configuration_policy_handler.h"
 
@@ -25,6 +26,7 @@ std::unique_ptr<ConfigurationPolicyHandlerList> BuildHandlerList(
         entry.policy_name, entry.preference_path, entry.value_type));
   }
 
+  handlers->AddHandler(std::make_unique<BraveAdBlockPolicyHandler>());
   handlers->AddHandler(std::make_unique<BraveHttpsUpgradePolicyHandler>());
 
   return handlers;

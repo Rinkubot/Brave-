@@ -1,0 +1,5 @@
+# To by pass git cl format running for vendor codes
+*.py linguist-generated=true
+*.py -diff
+*.cpp linguist-generated=true
+*.cpp -diff
